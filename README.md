@@ -1,61 +1,119 @@
 # ChromaLens
 
-A native macOS scan studio for real-world colors, palettes, QR codes, barcodes, and album-cover text. Created by **Ksyusha (Ксюша)**.
+**Scan the world around you.** A native macOS studio for capturing colors, discovering palettes, reading QR codes and barcodes, and finding albums from cover text.
 
-[![Build macOS](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml/badge.svg)](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml)
+Created by **Ksyusha (Ксюша)**.
 
-## Download
+[![macOS build](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml/badge.svg)](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml)
+[![Release](https://img.shields.io/badge/release-v0.2.0--preview-4bd6b8)](https://github.com/y2kbeatzz-dot/ChromaLens/releases/tag/v0.2.0)
+[![Platform](https://img.shields.io/badge/macOS-13%2B-8a8f9e)](#requirements)
 
-Get a prebuilt preview from [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) after the automated build succeeds. It is a universal DMG for Apple Silicon and Intel Macs running macOS 13 or later.
+## Download ChromaLens
 
-## Install (no Xcode or build required)
+**[⬇ Download ChromaLens v0.2.0 — Universal macOS DMG](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.2.0/ChromaLens-0.2.0-universal.dmg)**
 
-1. Open [GitHub Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases). Choose the latest preview and download the **ChromaLens-0.2.0-universal.dmg** file under Assets (do not download Source code).
-2. Double-click the DMG in Downloads. Drag ChromaLens.app into the Applications shortcut in the disk image.
-3. Eject the disk image, then open ChromaLens from Applications.
-4. This preview is ad-hoc signed, **not Apple-notarized**. macOS may block it. Verify that you downloaded the asset from this official project release and that you trust the publisher. If macOS reports that the developer can't be verified and you decide to proceed, attempt to open the application first, then go to **System Settings → Privacy & Security**, find the ChromaLens warning and choose **Open Anyway** if available. Authenticate and confirm if requested. See [Apple's official safety guidance](https://support.apple.com/en-us/102445). Never disable Gatekeeper globally; if there is a malware or damage warning, stop.
-5. Allow Camera access when prompted. If you previously denied it, go to **System Settings → Privacy & Security → Camera**, enable ChromaLens, then reopen the app. See [Apple’s camera permission guide](https://support.apple.com/en-us/guide/mac-help/mchlf6d108da/mac). Camera access is needed only for live camera tools. Image imports and other tools can be used without it.
+[Release notes and assets](https://github.com/y2kbeatzz-dot/ChromaLens/releases/tag/v0.2.0) · [SHA-256 checksum](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.2.0/ChromaLens-0.2.0-universal.dmg.sha256) · [Report an issue](https://github.com/y2kbeatzz-dot/ChromaLens/issues)
 
-GitHub automatically builds, tests, verifies and publishes the universal DMG when the main-branch workflow succeeds. No developer tools are required to install the resulting app. The release also includes a SHA-256 checksum file to compare against the downloaded DMG if desired.
+The v0.2.0 preview has successfully completed its automated build and release. The DMG is approximately 2 MB and supports Apple Silicon and Intel Macs. You do **not** need to build the app yourself or install Xcode.
+
+> **Preview release:** The app is ad-hoc signed but not Apple-notarized. Automated color/palette tests and DMG verification passed; real-camera behavior, accuracy and usability still need hardware testing.
+
+## Requirements
+
+- macOS 13 (Ventura) or later
+- Apple Silicon or Intel Mac
+- Built-in or compatible external webcam for live scanning (optional for image-based tools)
+- Internet access for album catalog searches only
+
+## Installation
+
+1. Download the DMG using the link above.
+2. Double-click the downloaded disk image.
+3. Drag **ChromaLens.app** into the **Applications** folder.
+4. Eject the mounted disk image and open ChromaLens from Applications.
+5. When macOS requests camera access, choose **Allow** if you want to use live scanning.
+
+### If macOS blocks the app
+
+ChromaLens is a preview without Apple notarization. macOS may show a security warning. Only continue if you've verified that your copy came from the official GitHub release and you trust it.
+
+1. Try opening ChromaLens from Applications.
+2. Open **System Settings → Privacy & Security**.
+3. Look for the warning about ChromaLens and, if available, select **Open Anyway**.
+4. Authenticate and confirm your choice if prompted.
+
+See [Apple's official guidance on opening apps securely](https://support.apple.com/en-us/102445). Do not disable Gatekeeper globally. If macOS reports malware or a damaged app, stop and investigate rather than bypassing the warning.
+
+If camera access was denied, open **System Settings → Privacy & Security → Camera**, enable ChromaLens, then reopen the app. See [Apple's camera permission guide](https://support.apple.com/en-us/guide/mac-help/mchlf6d108da/mac).
 
 ## Features
 
-- Hands-free, stability-based color detection with progress animation and a completion chime.
-- Adjustable white display illumination, a live camera view, and a movable sampling target.
-- Captured sRGB HEX, RGB, HSL and estimated CMYK values; copy a single value or all codes.
-- Local library with searchable colors, snapshots, dates, custom names, notes and collections.
-- Export the library to CSV or JSON (JSON includes saved snapshots).
-- Optional white-reference calibration, adjustable detection sensitivity and hold duration, manual scanning, camera selection, and sound controls.
-- Local camera processing and storage; no account required. Camera pauses in Library and Settings. Album searches use the internet only when requested.
-- **Palette Studio:** extract up to five dominant colors from a camera frame or imported photo, pick a pixel from the Mac display, name colors approximately, compare to saved colors, generate complementary/analogous/triadic colors, adjust HSL, and calculate text contrast.
-- **QR & Barcodes:** live or imported-image decoding with explicit link opening, copying, and private opt-in local history.
-- **Album Finder:** local text recognition from covers, editable artist/title search against the Apple iTunes catalog, returned artwork and album links. This is not unrestricted reverse-image recognition; textless covers need a manual search query.
+| Workspace | What it does |
+| :--- | :--- |
+| **Color Scanner** | Hands-free sampling, adjustable white screen illumination, live camera preview, movable sampling target, scanning animation and completion chime. |
+| **Color Inspector** | Display and copy HEX, RGB, HSL and estimated CMYK codes. |
+| **Palette Studio** | Extract up to five dominant colors from a live camera frame or imported image, pick a screen color, generate color harmonies, adjust hue/saturation/lightness, compare saved colors, approximate names and calculate text contrast. |
+| **QR & Barcodes** | Decode supported camera and imported-image codes; preview, copy, explicitly open links or save results locally. |
+| **Album Finder** | Recognize visible album-cover text locally, search Apple's music catalog using editable artist/title text and display matching album artwork and links. |
+| **Scan Library** | Search saved colors and optional snapshots, rename, add notes, organize collections and export CSV/JSON. |
+| **Settings** | Configure automatic scanning, sound, illumination, sample area, hold duration, sensitivity, white reference, and snapshot storage. |
 
-## Using the scanner
+## How to use
 
-1. Open ChromaLens and permit camera access.
-2. Leave the target clear for about one second while the scanner learns the initial scene.
-3. Hold the colored object up to the target, keep it steady and wait for the chime. Remove the object to rearm for another scan. You can also press Scan now.
-4. Copy color values or save to the library (auto-save is enabled by default).
-5. To calibrate, place a well-lit neutral white card over the target and click Calibrate. Remove the card, click Rearm and let the scene settle.
+### Color Scanner
 
-The app uses the Mac display as a large **white illumination panel**, not a hardware flash or automatic system-brightness override. Increase display brightness manually as needed. Keep illumination steady and consider turning off Night Shift/True Tone. A camera measures the light reflected from an object; its results vary by lighting, exposure and white balance. CMYK is an approximate mathematical conversion, not a printer profile. Automatic scanning uses color changes in the target rather than AI object identification. Similar colors and objects matching the background may require manual capture.
+1. Allow camera access and leave the sampling target clear for approximately one second while the scanner learns the scene.
+2. Hold an object in front of the sampling target. Keep it steady until the animation completes and the chime plays.
+3. Copy the detected color code or save the scan to the library. Auto-save is enabled by default.
+4. Remove the object to rearm automatic detection. Use **Scan now** or **Rearm** whenever needed.
+5. To calibrate, hold a neutral white card over the target and select **Calibrate**. Remove the card, choose **Rearm** and allow the scene to settle again.
 
-## Build locally
+The large white panel uses your display to illuminate objects; it is not a hardware flashlight, nor does it automatically change system brightness. Increase your Mac's brightness manually if needed. Consistent lighting and disabling Night Shift or True Tone can help improve consistency.
 
-Requires Xcode or Xcode Command Line Tools, Python 3 and macOS.
+### Palette Studio
+
+Use **Camera palette** or **Import image** to generate a palette, then select a swatch to adjust, copy or save it. The eyedropper picks a color on screen, and the contrast checker compares foreground and background colors.
+
+### QR & Barcodes
+
+Point your camera at a supported code or import an image. The decoded text appears in the results panel. Copy it, explicitly open a web link if you trust its destination, or save it to your local history. Links never open automatically.
+
+### Album Finder
+
+Hold an album cover up to the camera and select **Read cover**, or import an image. Review recognized artist/title text and select **Search music catalog** to see potential matches. Covers without readable text may require a manual query.
+
+## Privacy and accuracy
+
+- Color analysis, barcode decoding, and album text recognition happen on your Mac.
+- Camera frames are not uploaded. Only the text you submit for album lookup is sent to Apple's catalog service, and artwork is retrieved from the service.
+- Your color library is stored at `~/Library/Application Support/ChromaLens/Scans.json`; preferences and explicitly saved barcode history use macOS UserDefaults.
+- Camera snapshots can be disabled in Settings. Delete old scan records to remove their saved snapshots.
+- The camera pauses in the Library and Settings workspaces. JSON exports may contain private snapshots; share them intentionally.
+- Color values are approximate and depend on lighting, exposure, and white balance. CMYK is a mathematical estimate, not a calibrated print profile.
+- Automatic scanning responds to changes in sampled color rather than identifying physical objects. Similar colors may require manual scanning.
+- Album Finder is text-assisted music lookup, not unrestricted reverse-image recognition. Results should be checked against the cover.
+
+## Build from source (optional)
+
+For developers, install Xcode or its command-line tools and Python 3 on macOS:
 
 ```sh
 bash scripts/build.sh
 open dist/ChromaLens.app
 ```
 
-The script runs the color-math and scan-state tests, builds both architectures, creates an original app icon, ad-hoc signs the application, and verifies the universal DMG in `dist/`. The preview is not notarized; macOS may restrict opening it. Inspect the source and build locally if you prefer.
+The build runs conversion and scan-state tests, compiles both architectures, creates the original app icon, ad-hoc signs the app bundle, verifies it, and creates the universal DMG and checksum in `dist/`. GitHub Actions automatically publishes the prebuilt release after a successful build.
 
-## Storage
+## Project status
 
-Your records stay in `~/Library/Application Support/ChromaLens/Scans.json`; preferences use macOS UserDefaults. Snapshots can be disabled before scanning, and already saved images can be removed by deleting their scan. Export or back up this folder before changing devices. JSON exports may contain private camera snapshots: only share them intentionally.
+- [x] v0.2.0 public preview release and universal DMG
+- [x] Automated color-conversion, palette and scan-state tests passed
+- [x] Automated app signature and DMG verification
+- [ ] Physical Mac camera and interface testing
+- [ ] Apple Developer ID signing and notarization
 
-## Development status
+Found an issue? [Open an issue on GitHub](https://github.com/y2kbeatzz-dot/ChromaLens/issues) with your macOS version, Mac model, relevant feature, and what happened. Avoid uploading private camera images or barcode contents.
 
-Version 0.2 preview. Automated tests cover conversions and the scan-state machine. Real-camera, illumination and UI validation on physical Macs is still needed.
+---
+
+**ChromaLens** · Built by **Ksyusha (Ксюша)**.
