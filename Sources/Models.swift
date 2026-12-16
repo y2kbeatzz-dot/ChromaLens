@@ -104,6 +104,7 @@ final class ScannerModel: ObservableObject {
     private var tracker = ScanTracker()
     private var rawSample: RGB?
     private var active = false
+    private var colorScanning = true
     @Published private(set) var frame: CGImage?
     @Published private(set) var liveColor: RGB?
     @Published private(set) var current: ScanRecord?
@@ -145,7 +146,8 @@ final class ScannerModel: ObservableObject {
         }
     }
 
-    func startCamera() {
+    func startCamera(colorScanning: Bool? = nil) {
+        if let colorScanning { self.colorScanning = colorScanning }
         active = true
         cameraError = nil; frame = nil; rawSample = nil; liveColor = nil
         tracker.reset(); phase = tracker.phase
@@ -160,7 +162,7 @@ final class ScannerModel: ObservableObject {
             return
         }
         engine.setTarget(target, fraction: settings.sampleFraction)
-        engine.start(deviceID: cameraID)
+        engine.start(deviceID: cameraID, highResolution: !colorScanning)
     }
 
     func stopCamera() {
@@ -178,7 +180,7 @@ final class ScannerModel: ObservableObject {
     }
 
     func manualScan() {
-        guard frame != nil else { return }
+        guard frame != nil, colorScanning else { return }
         tracker.requestScan(); phase = tracker.phase; notice = ""
     }
 
@@ -197,6 +199,7 @@ final class ScannerModel: ObservableObject {
         rawSample = newFrame.sample
         let corrected = newFrame.sample.corrected(using: settings.whiteReference)
         liveColor = corrected
+        guard colorScanning else { return }
         let result = tracker.ingest(corrected, at: newFrame.timestamp, automatic: settings.autoScan,
                                     threshold: settings.threshold, hold: settings.hold)
         if phase != tracker.phase { phase = tracker.phase }

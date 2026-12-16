@@ -1,12 +1,22 @@
 # ChromaLens
 
-A native macOS studio for capturing real-world colors with your camera. Created by **Ksyusha (Ксюша)**.
+A native macOS scan studio for real-world colors, palettes, QR codes, barcodes, and album-cover text. Created by **Ksyusha (Ксюша)**.
 
 [![Build macOS](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml/badge.svg)](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml)
 
 ## Download
 
-Get the first preview from [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) after the automated build succeeds. It is a universal DMG for Apple Silicon and Intel Macs running macOS 13 or later.
+Get a prebuilt preview from [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) after the automated build succeeds. It is a universal DMG for Apple Silicon and Intel Macs running macOS 13 or later.
+
+## Install (no Xcode or build required)
+
+1. Open [GitHub Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases). Choose the latest preview and download the **ChromaLens-0.2.0-universal.dmg** file under Assets (do not download Source code).
+2. Double-click the DMG in Downloads. Drag ChromaLens.app into the Applications shortcut in the disk image.
+3. Eject the disk image, then open ChromaLens from Applications.
+4. This preview is ad-hoc signed, **not Apple-notarized**. macOS may block it. Verify that you downloaded the asset from this official project release and that you trust the publisher. If macOS reports that the developer can't be verified and you decide to proceed, attempt to open the application first, then go to **System Settings → Privacy & Security**, find the ChromaLens warning and choose **Open Anyway** if available. Authenticate and confirm if requested. See [Apple's official safety guidance](https://support.apple.com/en-us/102445). Never disable Gatekeeper globally; if there is a malware or damage warning, stop.
+5. Allow Camera access when prompted. If you previously denied it, go to **System Settings → Privacy & Security → Camera**, enable ChromaLens, then reopen the app. See [Apple’s camera permission guide](https://support.apple.com/en-us/guide/mac-help/mchlf6d108da/mac). Camera access is needed only for live camera tools. Image imports and other tools can be used without it.
+
+GitHub automatically builds, tests, verifies and publishes the universal DMG when the main-branch workflow succeeds. No developer tools are required to install the resulting app. The release also includes a SHA-256 checksum file to compare against the downloaded DMG if desired.
 
 ## Features
 
@@ -16,7 +26,10 @@ Get the first preview from [Releases](https://github.com/y2kbeatzz-dot/ChromaLen
 - Local library with searchable colors, snapshots, dates, custom names, notes and collections.
 - Export the library to CSV or JSON (JSON includes saved snapshots).
 - Optional white-reference calibration, adjustable detection sensitivity and hold duration, manual scanning, camera selection, and sound controls.
-- Local camera processing and storage, no network calls or accounts. Camera pauses when the Library or Settings page opens.
+- Local camera processing and storage; no account required. Camera pauses in Library and Settings. Album searches use the internet only when requested.
+- **Palette Studio:** extract up to five dominant colors from a camera frame or imported photo, pick a pixel from the Mac display, name colors approximately, compare to saved colors, generate complementary/analogous/triadic colors, adjust HSL, and calculate text contrast.
+- **QR & Barcodes:** live or imported-image decoding with explicit link opening, copying, and private opt-in local history.
+- **Album Finder:** local text recognition from covers, editable artist/title search against the Apple iTunes catalog, returned artwork and album links. This is not unrestricted reverse-image recognition; textless covers need a manual search query.
 
 ## Using the scanner
 
@@ -45,4 +58,4 @@ Your records stay in `~/Library/Application Support/ChromaLens/Scans.json`; pref
 
 ## Development status
 
-Initial preview. Automated tests cover conversions and the scan-state machine. Real-camera, illumination and UI validation on physical Macs is still needed.
+Version 0.2 preview. Automated tests cover conversions and the scan-state machine. Real-camera, illumination and UI validation on physical Macs is still needed.

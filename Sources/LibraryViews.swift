@@ -200,10 +200,10 @@ struct SettingsPage: View {
                 section("Scan Library & privacy", systemImage: "lock.shield") {
                     Toggle("Automatically save completed scans", isOn: $scanner.settings.autoSave)
                     Toggle("Include camera snapshots in saved scans", isOn: $scanner.settings.snapshots)
-                    Text("Camera processing and storage are local; the camera pauses when you leave the scanner. Disabling snapshots does not remove images already saved.").font(.caption).foregroundStyle(.secondary)
+                    Text("Camera frames, color sampling, OCR and barcode decoding stay local. The camera pauses in Library and Settings. Album lookup sends only the editable search text and fetches catalog artwork when requested. Disabling snapshots does not remove saved images.").font(.caption).foregroundStyle(.secondary)
                 }
                 section("About ChromaLens", systemImage: "info.circle") {
-                    Text("Version 0.1.0 · Created by Ksyusha (Ксюша)").font(.callout.weight(.medium))
+                    Text("Version 0.2.0 · Created by Ksyusha (Ксюша)").font(.callout.weight(.medium))
                     Text("Camera measurements are approximate sRGB values. CMYK is a simple conversion, not a calibrated print profile. Screen illumination is app-controlled, not system brightness.").font(.caption).foregroundStyle(.secondary)
                     Link("GitHub repository", destination: URL(string: "https://github.com/y2kbeatzz-dot/ChromaLens")!).foregroundStyle(.mint)
                 }

@@ -21,10 +21,10 @@ final class CameraEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
 
     static func devices() -> [AVCaptureDevice] { AVCaptureDevice.devices(for: .video) }
 
-    func start(deviceID: String) {
+    func start(deviceID: String, highResolution: Bool = false) {
         if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
             AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
-                if granted { self?.start(deviceID: deviceID) }
+                if granted { self?.start(deviceID: deviceID, highResolution: highResolution) }
                 else { self?.report("Camera access is disabled. Enable ChromaLens in System Settings › Privacy & Security › Camera.") }
             }
             return
@@ -50,7 +50,8 @@ final class CameraEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
                 let input = try AVCaptureDeviceInput(device: device)
                 guard self.session.canAddInput(input) else { throw CameraError.configuration }
                 self.session.addInput(input)
-                if self.session.canSetSessionPreset(.vga640x480) { self.session.sessionPreset = .vga640x480 }
+                if highResolution && self.session.canSetSessionPreset(.hd1280x720) { self.session.sessionPreset = .hd1280x720 }
+                else if self.session.canSetSessionPreset(.vga640x480) { self.session.sessionPreset = .vga640x480 }
                 let output = AVCaptureVideoDataOutput()
                 output.alwaysDiscardsLateVideoFrames = true
                 output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]

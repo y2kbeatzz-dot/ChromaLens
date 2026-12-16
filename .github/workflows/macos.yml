@@ -19,10 +19,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ChromaLens-macOS-universal
-          path: dist/ChromaLens-0.1.0-universal.dmg
+          path: |
+            dist/ChromaLens-0.2.0-universal.dmg
+            dist/ChromaLens-0.2.0-universal.dmg.sha256
           if-no-files-found: error
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -32,15 +34,15 @@ jobs:
         with:
           name: ChromaLens-macOS-universal
           path: dist
-      - name: Publish initial prerelease
+      - name: Publish downloadable DMG
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v0.1.0 --repo "$GH_REPO" >/dev/null 2>&1; then
-            echo "v0.1.0 already published; this build stays in Actions artifacts."
+          if gh release view v0.2.0 --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "v0.2.0 already published; this build stays in Actions artifacts."
           else
-            gh release create v0.1.0 dist/ChromaLens-0.1.0-universal.dmg \
-              --repo "$GH_REPO" --target "$GITHUB_SHA" --title "ChromaLens 0.1.0" --prerelease \
-              --notes "First preview release for macOS 13+. Universal Apple Silicon and Intel DMG. Ad-hoc signed, not notarized. Camera accuracy and real-device behavior are awaiting hardware testing."
+            gh release create v0.2.0 dist/ChromaLens-0.2.0-universal.dmg dist/ChromaLens-0.2.0-universal.dmg.sha256 \
+              --repo "$GH_REPO" --target "$GITHUB_SHA" --title "ChromaLens 0.2.0" --prerelease \
+              --notes "Universal macOS 13+ DMG with color, palette, QR/barcode and album-text recognition tools. Download the DMG below, open it and drag ChromaLens into Applications. Ad-hoc signed; not notarized. If blocked, review the installation guide in the README. Camera accuracy and hardware behavior still require testing."
           fi

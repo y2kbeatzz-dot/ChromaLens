@@ -30,10 +30,13 @@ struct ChromaLensApp: App {
 }
 
 enum Page: String, CaseIterable {
-    case scanner = "Scanner", library = "Scan Library", settings = "Settings"
+    case scanner = "Color Scanner", studio = "Palette Studio", codes = "QR & Barcodes", albums = "Album Finder", library = "Scan Library", settings = "Settings"
     var icon: String {
         switch self {
         case .scanner: return "viewfinder"
+        case .studio: return "paintpalette"
+        case .codes: return "qrcode.viewfinder"
+        case .albums: return "music.note.list"
         case .library: return "square.stack"
         case .settings: return "slider.horizontal.3"
         }
@@ -44,6 +47,7 @@ struct MainView: View {
     @ObservedObject var scanner: ScannerModel
     @ObservedObject var library: ScanLibrary
     @State private var page = Page.scanner
+    @StateObject private var codeHistory = CodeHistory()
 
     var body: some View {
         HStack(spacing: 0) {
@@ -52,6 +56,9 @@ struct MainView: View {
             Group {
                 switch page {
                 case .scanner: ScannerPage(scanner: scanner, library: library)
+                case .studio: PaletteStudio(scanner: scanner, library: library)
+                case .codes: CodesPage(scanner: scanner, history: codeHistory)
+                case .albums: AlbumPage(scanner: scanner)
                 case .library: LibraryPage(scanner: scanner, library: library)
                 case .settings: SettingsPage(scanner: scanner)
                 }
@@ -61,8 +68,9 @@ struct MainView: View {
         .onAppear { scanner.startCamera() }
         .onDisappear { scanner.stopCamera() }
         .onChange(of: page) { newPage in
-            if newPage == .scanner { scanner.refreshDevices(); scanner.startCamera() }
-            else { scanner.stopCamera() }
+            if [.scanner, .studio, .codes, .albums].contains(newPage) {
+                scanner.refreshDevices(); scanner.startCamera(colorScanning: newPage == .scanner)
+            } else { scanner.stopCamera() }
         }
     }
 
@@ -76,7 +84,7 @@ struct MainView: View {
                     .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("ChromaLens").font(.system(size: 16, weight: .bold))
-                    Text("COLOR STUDIO").font(.system(size: 9, weight: .semibold, design: .monospaced)).foregroundStyle(.secondary)
+                    Text("SCAN STUDIO").font(.system(size: 9, weight: .semibold, design: .monospaced)).foregroundStyle(.secondary)
                 }
             }.padding(.bottom, 19)
 
@@ -96,14 +104,14 @@ struct MainView: View {
                 }.buttonStyle(.plain)
             }
             Spacer()
-            if page == .scanner {
+            if [.scanner, .studio, .codes, .albums].contains(page) {
                 HStack(spacing: 7) {
                     Circle().fill(scanner.frame != nil ? aqua : Color.gray).frame(width: 7, height: 7)
                     Text(scanner.frame != nil ? "Camera active" : "Camera offline").font(.caption)
                 }.foregroundStyle(.secondary)
             }
             Divider()
-            Text("ChromaLens 0.1.0").font(.caption2).foregroundStyle(.secondary)
+            Text("ChromaLens 0.2.0").font(.caption2).foregroundStyle(.secondary)
             Text("by Ksyusha (Ксюша)").font(.caption2).foregroundStyle(.secondary)
         }
         .padding(.horizontal, 16).padding(.top, 48).padding(.bottom, 22)

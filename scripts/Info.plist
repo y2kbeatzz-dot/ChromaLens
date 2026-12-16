@@ -8,12 +8,12 @@
   <key>CFBundleExecutable</key><string>ChromaLens</string>
   <key>CFBundleIdentifier</key><string>com.y2kbeatzz.chromalens</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>0.2.0</string>
+  <key>CFBundleVersion</key><string>2</string>
   <key>CFBundleIconFile</key><string>ChromaLens.icns</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.graphics-design</string>
-  <key>NSCameraUsageDescription</key><string>ChromaLens uses your camera to sample the color of objects you hold up to it. Camera images remain on your Mac.</string>
+  <key>NSCameraUsageDescription</key><string>ChromaLens uses your camera to scan colors, barcodes and visible album-cover text. Camera images remain on your Mac.</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSHumanReadableCopyright</key><string>2026 Ksyusha (Ксюша)</string>
 </dict>
