@@ -19,18 +19,21 @@ func chooseImage() -> CGImage? {
 
 struct UtilityCamera: View {
     @ObservedObject var scanner: ScannerModel
-    var still: CGImage? = nil
+    var importedImage: CGImage? = nil
     var body: some View {
         VStack(spacing: 9) {
             ZStack {
                 RoundedRectangle(cornerRadius: 16).fill(scanner.settings.illumination ? Color(white: scanner.settings.lightLevel) : utilityPanel)
-                if let frame = still ?? scanner.frame {
-                    Image(decorative: frame, scale: 1).resizable().scaledToFit()
+                if let importedImage {
+                    Image(decorative: importedImage, scale: 1).resizable().scaledToFit()
                         .clipShape(RoundedRectangle(cornerRadius: 10)).padding(20)
                 } else {
                     VStack(spacing: 9) {
-                        Image(systemName: "camera.aperture").font(.system(size: 28))
-                        Text(scanner.cameraError ?? "Waiting for camera").font(.caption).multilineTextAlignment(.center)
+                        Image(systemName: "eye.slash").font(.system(size: 32, weight: .light))
+                        Text("Camera preview hidden").font(.headline)
+                        Text(scanner.cameraError ?? (scanner.frame != nil ? "Camera active · ready to scan" : "Waiting for camera"))
+                            .font(.caption).multilineTextAlignment(.center)
+                        Text("Hold the item in front of the camera.").font(.caption2)
                     }.foregroundStyle(scanner.settings.illumination ? Color.black : .white).padding(18)
                 }
             }.frame(height: 260)
@@ -66,7 +69,7 @@ struct PaletteStudio: View {
                 Text("Palette Studio").font(.system(size: 30, weight: .semibold))
                 HStack(alignment: .top, spacing: 18) {
                     VStack(alignment: .leading, spacing: 12) {
-                        UtilityCamera(scanner: scanner, still: imported)
+                        UtilityCamera(scanner: scanner, importedImage: imported)
                         HStack {
                             Button("Camera palette") {
                                 if let frame = scanner.frame { imported = nil; extract(frame) }

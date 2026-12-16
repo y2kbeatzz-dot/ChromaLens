@@ -20,8 +20,8 @@ jobs:
         with:
           name: ChromaLens-macOS-universal
           path: |
-            dist/ChromaLens-0.3.0-universal.dmg
-            dist/ChromaLens-0.3.0-universal.dmg.sha256
+            dist/ChromaLens-0.3.1-universal.dmg
+            dist/ChromaLens-0.3.1-universal.dmg.sha256
           if-no-files-found: error
   release:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -39,10 +39,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v0.3.0 --repo "$GH_REPO" >/dev/null 2>&1; then
-            echo "v0.3.0 already published; this build stays in Actions artifacts."
+          if gh release view v0.3.1 --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "v0.3.1 already published; this build stays in Actions artifacts."
           else
-            gh release create v0.3.0 dist/ChromaLens-0.3.0-universal.dmg dist/ChromaLens-0.3.0-universal.dmg.sha256 \
-              --repo "$GH_REPO" --target "$GITHUB_SHA" --title "ChromaLens 0.3.0" --prerelease \
-              --notes "Music and media update: improved local cover OCR, UPC/EAN lookup, artwork comparison of catalog candidates, automatic local reading, track lists, saved media, Apple catalog searches, Spotify search links, and a macOS Music Recognition handoff. Includes the color-only Scan Library privacy update. Native ShazamKit microphone matching is not enabled. Universal macOS 13+ DMG with all scanner tools. Download the DMG below, open it and drag ChromaLens into Applications. Ad-hoc signed; not notarized. If blocked, review the installation guide in the README. Camera accuracy and hardware behavior still require testing."
+            gh release create v0.3.1 dist/ChromaLens-0.3.1-universal.dmg dist/ChromaLens-0.3.1-universal.dmg.sha256 \
+              --repo "$GH_REPO" --target "$GITHUB_SHA" --title "ChromaLens 0.3.1" --prerelease \
+              --notes "Privacy update: hides live camera video and captured camera photos in Color Scanner, Palette Studio, QR & Barcodes, and Music & Media. Scanning remains available locally with a private scan guide, color swatch, status indicators and decoded results. Explicitly imported images and catalog artwork may still be shown. Includes the previous music and media improvements and color-only library. Native ShazamKit microphone matching is not enabled. Universal macOS 13+ DMG with all scanner tools. Download the DMG below, open it and drag ChromaLens into Applications. Ad-hoc signed; not notarized. If blocked, review the installation guide in the README. Camera accuracy and hardware behavior still require testing."
           fi

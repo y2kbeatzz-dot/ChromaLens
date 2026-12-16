@@ -32,7 +32,7 @@ codesign --verify --deep --strict "$APP"
 lipo -info "$APP/Contents/MacOS/ChromaLens"
 ditto "$APP" build/dmg-stage/ChromaLens.app
 ln -s /Applications build/dmg-stage/Applications
-DMG="$PWD/dist/ChromaLens-0.3.0-universal.dmg"
+DMG="$PWD/dist/ChromaLens-0.3.1-universal.dmg"
 rm -f "$DMG"
 hdiutil create -volname "ChromaLens" -srcfolder build/dmg-stage -format UDZO -ov "$DMG"
 hdiutil verify "$DMG"

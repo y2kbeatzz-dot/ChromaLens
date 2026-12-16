@@ -289,6 +289,7 @@ struct AlbumPage: View {
     @ObservedObject var scanner: ScannerModel
     @StateObject private var finder = MusicFinder()
     @State private var captured: CGImage?
+    @State private var importedCover: CGImage?
     @State private var showText = false
     @State private var autoRead = false
     @State private var showSaved = false
@@ -336,27 +337,27 @@ struct AlbumPage: View {
 
     var capturePanel: some View {
         VStack(alignment: .leading, spacing: 11) {
-            UtilityCamera(scanner: scanner, still: captured)
+            UtilityCamera(scanner: scanner, importedImage: importedCover)
             HStack {
                 Button {
-                    if let frame = scanner.frame { autoRead = false; captured = frame; finder.recognize(frame) }
+                    if let frame = scanner.frame { autoRead = false; importedCover = nil; captured = frame; finder.recognize(frame) }
                 } label: { Label("Read cover", systemImage: "viewfinder") }
                 .buttonStyle(.borderedProminent).tint(musicAccent).foregroundStyle(.black).disabled(scanner.frame == nil || finder.busy || finder.recognizing)
                 Button("Import image") {
-                    if let image = chooseImage() { captured = image; autoRead = false; finder.recognize(image) }
+                    if let image = chooseImage() { importedCover = image; captured = image; autoRead = false; finder.recognize(image) }
                 }.disabled(finder.busy || finder.recognizing)
                 Spacer()
-                Button("Live") { captured = nil; finder.resetCapture() }
+                Button("Resume scanning") { importedCover = nil; captured = nil; finder.resetCapture() }
             }
             Toggle("Automatically read visible text and barcodes", isOn: $autoRead).toggleStyle(.switch).tint(musicAccent)
-                .font(.caption).onChange(of: autoRead) { enabled in if enabled { captured = nil; finder.resetCapture() } }
+                .font(.caption).onChange(of: autoRead) { enabled in if enabled { importedCover = nil; captured = nil; finder.resetCapture() } }
             if !finder.recognizedText.isEmpty {
                 DisclosureGroup("Detected text", isExpanded: $showText) {
                     Text(finder.recognizedText).font(.caption).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                     Button("Copy all text") { scanner.copy(finder.recognizedText, label: "text") }.font(.caption)
                 }.font(.caption)
             }
-            Text("Center the cover, fill most of the camera view and hold it steady. For textless art, scan the barcode or enter a title.").font(.caption).foregroundStyle(.secondary)
+            Text("Hold the cover directly in front of the camera, with the art and text facing the lens. The camera image stays hidden. For textless art, scan the barcode or enter a title.").font(.caption).foregroundStyle(.secondary)
         }
     }
 

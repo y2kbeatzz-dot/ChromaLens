@@ -111,7 +111,7 @@ struct MainView: View {
                 }.foregroundStyle(.secondary)
             }
             Divider()
-            Text("ChromaLens 0.3.0").font(.caption2).foregroundStyle(.secondary)
+            Text("ChromaLens 0.3.1").font(.caption2).foregroundStyle(.secondary)
             Text("by Ksyusha (Ксюша)").font(.caption2).foregroundStyle(.secondary)
         }
         .padding(.horizontal, 16).padding(.top, 48).padding(.bottom, 22)
@@ -204,8 +204,13 @@ struct CaptureStage: View {
             VStack(spacing: 15) {
                 HStack {
                     Circle().fill(scanner.frame != nil ? Color.green : Color.gray).frame(width: 7, height: 7)
-                    Text("LIVE CAMERA").font(.system(size: 10, weight: .bold, design: .monospaced))
+                    Text("PRIVATE LIVE SCAN").font(.system(size: 10, weight: .bold, design: .monospaced))
                     Spacer()
+                    if let color = scanner.liveColor {
+                        RoundedRectangle(cornerRadius: 4).fill(color.color).frame(width: 17, height: 17)
+                            .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(.gray.opacity(0.5)))
+                        Text(color.hex).font(.system(size: 11, weight: .medium, design: .monospaced))
+                    }
                     Text(status).font(.system(size: 11, weight: .medium))
                 }.foregroundStyle(light ? .black.opacity(0.75) : .white.opacity(0.8))
                 Spacer(minLength: 5)
@@ -216,16 +221,16 @@ struct CaptureStage: View {
                     let w = min(availableW, availableH * aspect)
                     let h = w / aspect
                     ZStack {
-                        Image(decorative: frame, scale: 1)
-                            .resizable().frame(width: w, height: h)
+                        RoundedRectangle(cornerRadius: 15)
+                            .fill(light ? Color.black.opacity(0.035) : Color.white.opacity(0.035))
                         Rectangle().fill(Color.clear).contentShape(Rectangle())
                             .gesture(DragGesture(minimumDistance: 0).onEnded { value in
                                 scanner.retarget(CGPoint(x: min(1, max(0, value.location.x / w)), y: min(1, max(0, value.location.y / h))))
                             })
                         let size = max(33, min(w,h) * scanner.settings.sampleFraction)
                         ZStack {
-                            RoundedRectangle(cornerRadius: 8).stroke(.black.opacity(0.55), lineWidth: 4).frame(width: size, height: size)
-                            RoundedRectangle(cornerRadius: 8).stroke(.white, lineWidth: 2).frame(width: size, height: size)
+                            RoundedRectangle(cornerRadius: 8).stroke(.gray.opacity(0.7), lineWidth: 4).frame(width: size, height: size)
+                            RoundedRectangle(cornerRadius: 8).stroke(light ? Color.black : Color.white, lineWidth: 2).frame(width: size, height: size)
                             Circle().trim(from: 0, to: progress).stroke(aqua, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                                 .frame(width: size + 24, height: size + 24).rotationEffect(.degrees(-90))
                             if isScanning {
@@ -256,8 +261,8 @@ struct CaptureStage: View {
                 Spacer(minLength: 8)
                 HStack(spacing: 7) {
                     if isScanning { ProgressView(value: progress).tint(.black).frame(width: 62) }
-                    Image(systemName: "scope")
-                    Text("Click the preview to move the sampling target")
+                    Image(systemName: "eye.slash")
+                    Text("Camera preview hidden · Click guide to move target")
                 }.font(.system(size: 11)).foregroundStyle(light ? .black.opacity(0.62) : .white.opacity(0.65))
             }
             .padding(19).frame(width: geo.size.width, height: geo.size.height)
@@ -271,7 +276,7 @@ struct CaptureStage: View {
             }
         }
         .frame(minHeight: 250)
-        .accessibilityLabel("Live camera and illumination")
+        .accessibilityLabel("Private color scanning guide and illumination")
     }
 }
 

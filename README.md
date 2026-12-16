@@ -5,18 +5,18 @@
 Created by **Ksyusha (Ксюша)**.
 
 [![macOS build](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml/badge.svg)](https://github.com/y2kbeatzz-dot/ChromaLens/actions/workflows/macos.yml)
-[![Release](https://img.shields.io/badge/release-v0.2.0--preview-4bd6b8)](https://github.com/y2kbeatzz-dot/ChromaLens/releases/tag/v0.2.0)
+[![Release](https://img.shields.io/badge/release-v0.3.0--preview-4bd6b8)](https://github.com/y2kbeatzz-dot/ChromaLens/releases/tag/v0.3.0)
 [![Platform](https://img.shields.io/badge/macOS-13%2B-8a8f9e)](#requirements)
 
 ## Download ChromaLens
 
-**Upcoming v0.3.0 music and media update:** better album-cover and barcode recognition, Apple catalog search, Spotify links, track lists and saved media, plus the v0.2.1 color-only library privacy improvements. Check [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) for new DMGs once automated builds succeed.
+**Upcoming v0.3.1 privacy update:** live camera video and captured camera photos are hidden in every workspace. Color, palette, barcode and album recognition continue locally. Check [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) for the new DMG once its automated build succeeds.
 
-**[⬇ Download ChromaLens v0.2.0 — Universal macOS DMG](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.2.0/ChromaLens-0.2.0-universal.dmg)**
+**[⬇ Download ChromaLens v0.3.0 — Universal macOS DMG](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.3.0/ChromaLens-0.3.0-universal.dmg)**
 
-[Release notes and assets](https://github.com/y2kbeatzz-dot/ChromaLens/releases/tag/v0.2.0) · [SHA-256 checksum](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.2.0/ChromaLens-0.2.0-universal.dmg.sha256) · [Report an issue](https://github.com/y2kbeatzz-dot/ChromaLens/issues)
+[Release notes and assets](https://github.com/y2kbeatzz-dot/ChromaLens/releases/tag/v0.3.0) · [SHA-256 checksum](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.3.0/ChromaLens-0.3.0-universal.dmg.sha256) · [Report an issue](https://github.com/y2kbeatzz-dot/ChromaLens/issues)
 
-The v0.2.0 preview has successfully completed its automated build and release. The DMG is approximately 2 MB and supports Apple Silicon and Intel Macs. You do **not** need to build the app yourself or install Xcode.
+The v0.3.0 preview has successfully completed its automated build and release. The DMG is approximately 2 MB and supports Apple Silicon and Intel Macs. You do **not** need to build the app yourself or install Xcode.
 
 > **Preview release:** The app is ad-hoc signed but not Apple-notarized. Automated color/palette tests and DMG verification passed; real-camera behavior, accuracy and usability still need hardware testing.
 
@@ -52,7 +52,7 @@ If camera access was denied, open **System Settings → Privacy & Security → C
 
 | Workspace | What it does |
 | :--- | :--- |
-| **Color Scanner** | Hands-free sampling, adjustable white screen illumination, live camera preview, movable sampling target, scanning animation and completion chime. |
+| **Color Scanner** | Hands-free sampling, adjustable white screen illumination, private color-only scan guide, movable sampling target, scanning animation and completion chime. |
 | **Color Inspector** | Display and copy HEX, RGB, HSL and estimated CMYK codes. |
 | **Palette Studio** | Extract up to five dominant colors from a live camera frame or imported image, pick a screen color, generate color harmonies, adjust hue/saturation/lightness, compare saved colors, approximate names and calculate text contrast. |
 | **QR & Barcodes** | Decode supported camera and imported-image codes; preview, copy, explicitly open links or save results locally. |
@@ -82,7 +82,7 @@ Point your camera at a supported code or import an image. The decoded text appea
 
 ### Music & Media
 
-1. Center an album cover in the camera preview and choose **Read cover**, enable **Automatically read**, or import a cover image. Hold it steady so the text or UPC/EAN is readable.
+1. Hold an album cover directly in front of the camera and choose **Read cover**, enable **Automatically read**, or import a cover image. Hold it steady so the text or UPC/EAN is readable.
 2. Choose an OCR text suggestion or edit the artist/title, then select **Search Apple catalog**. Alternatively, select **Look up barcode** to use a detected or entered UPC/EAN. [Apple documents UPC lookup](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/LookupExamples.html).
 3. If **Compare cover artwork** is enabled and a cover was captured, up to 12 fetched catalog candidates are compared locally with the cover. This ranks search candidates and is not a reverse-image search through every album in existence. Confirm the artwork yourself.
 4. Choose Albums, Songs, Artists, Podcasts, Movies or Audiobooks for text searches. Album matches can show track lists; bookmark media to save titles and catalog metadata locally. Saved media does not include camera frames.
@@ -91,7 +91,7 @@ Point your camera at a supported code or import an image. The decoded text appea
 
 ## Privacy and accuracy
 
-- Color analysis, barcode decoding, and album text recognition happen on your Mac.
+- Color analysis, barcode decoding, and album text recognition happen on your Mac. Starting with v0.3.1, live camera frames and captured camera images are never rendered in the interface. Explicitly imported images and returned catalog artwork may still be shown.
 - Camera frames are not uploaded. Only the submitted search text or barcode is sent to Apple's catalog service. Returned artwork is fetched and locally compared if enabled. Spotify search opens externally after you choose it. Saved media metadata stays local.
 - Your color library is stored at `~/Library/Application Support/ChromaLens/Scans.json`; preferences and explicitly saved barcode history use macOS UserDefaults.
 - Starting with v0.2.1, new color scans no longer retain camera images, and library exports omit any legacy photos. The Library never displays camera previews or screenshots.

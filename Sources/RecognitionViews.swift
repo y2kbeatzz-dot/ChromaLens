@@ -92,7 +92,7 @@ struct CodesPage: View {
                 Text("QR, EAN, UPC-compatible, Code 128, Data Matrix, PDF417 and other supported formats.").foregroundStyle(.secondary).font(.caption)
                 HStack(alignment: .top, spacing: 18) {
                     VStack(alignment: .leading, spacing: 12) {
-                        UtilityCamera(scanner: scanner, still: imported)
+                        UtilityCamera(scanner: scanner, importedImage: imported)
                         HStack {
                             Toggle("Live detection", isOn: $live).toggleStyle(.switch).tint(recognitionAccent)
                                 .onChange(of: live) { value in if value { imported = nil } }
