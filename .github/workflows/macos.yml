@@ -20,8 +20,8 @@ jobs:
         with:
           name: ChromaLens-macOS-universal
           path: |
-            dist/ChromaLens-0.2.0-universal.dmg
-            dist/ChromaLens-0.2.0-universal.dmg.sha256
+            dist/ChromaLens-0.2.1-universal.dmg
+            dist/ChromaLens-0.2.1-universal.dmg.sha256
           if-no-files-found: error
   release:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -39,10 +39,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v0.2.0 --repo "$GH_REPO" >/dev/null 2>&1; then
-            echo "v0.2.0 already published; this build stays in Actions artifacts."
+          if gh release view v0.2.1 --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "v0.2.1 already published; this build stays in Actions artifacts."
           else
-            gh release create v0.2.0 dist/ChromaLens-0.2.0-universal.dmg dist/ChromaLens-0.2.0-universal.dmg.sha256 \
-              --repo "$GH_REPO" --target "$GITHUB_SHA" --title "ChromaLens 0.2.0" --prerelease \
-              --notes "Universal macOS 13+ DMG with color, palette, QR/barcode and album-text recognition tools. Download the DMG below, open it and drag ChromaLens into Applications. Ad-hoc signed; not notarized. If blocked, review the installation guide in the README. Camera accuracy and hardware behavior still require testing."
+            gh release create v0.2.1 dist/ChromaLens-0.2.1-universal.dmg dist/ChromaLens-0.2.1-universal.dmg.sha256 \
+              --repo "$GH_REPO" --target "$GITHUB_SHA" --title "ChromaLens 0.2.1" --prerelease \
+              --notes "Privacy update: the Scan Library shows only color swatches and metadata, never camera images. New scans and JSON/CSV exports contain no photos. Includes optional cleanup for previous camera photos without deleting colors. Universal macOS 13+ DMG with all scanner tools. Download the DMG below, open it and drag ChromaLens into Applications. Ad-hoc signed; not notarized. If blocked, review the installation guide in the README. Camera accuracy and hardware behavior still require testing."
           fi

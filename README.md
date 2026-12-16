@@ -10,6 +10,8 @@ Created by **Ksyusha (Ксюша)**.
 
 ## Download ChromaLens
 
+**Upcoming v0.2.1 privacy update:** color-only Scan Library with no camera screenshots. Check [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) for the new DMG once its automated build succeeds.
+
 **[⬇ Download ChromaLens v0.2.0 — Universal macOS DMG](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.2.0/ChromaLens-0.2.0-universal.dmg)**
 
 [Release notes and assets](https://github.com/y2kbeatzz-dot/ChromaLens/releases/tag/v0.2.0) · [SHA-256 checksum](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.2.0/ChromaLens-0.2.0-universal.dmg.sha256) · [Report an issue](https://github.com/y2kbeatzz-dot/ChromaLens/issues)
@@ -55,8 +57,8 @@ If camera access was denied, open **System Settings → Privacy & Security → C
 | **Palette Studio** | Extract up to five dominant colors from a live camera frame or imported image, pick a screen color, generate color harmonies, adjust hue/saturation/lightness, compare saved colors, approximate names and calculate text contrast. |
 | **QR & Barcodes** | Decode supported camera and imported-image codes; preview, copy, explicitly open links or save results locally. |
 | **Album Finder** | Recognize visible album-cover text locally, search Apple's music catalog using editable artist/title text and display matching album artwork and links. |
-| **Scan Library** | Search saved colors and optional snapshots, rename, add notes, organize collections and export CSV/JSON. |
-| **Settings** | Configure automatic scanning, sound, illumination, sample area, hold duration, sensitivity, white reference, and snapshot storage. |
+| **Scan Library** | Search color swatches and metadata, rename, add notes, organize collections and export color-only CSV/JSON. In v0.2.1 the library never displays camera screenshots. |
+| **Settings** | Configure automatic scanning, sound, illumination, sample area, hold duration, sensitivity, and white reference. |
 
 ## How to use
 
@@ -87,8 +89,9 @@ Hold an album cover up to the camera and select **Read cover**, or import an ima
 - Color analysis, barcode decoding, and album text recognition happen on your Mac.
 - Camera frames are not uploaded. Only the text you submit for album lookup is sent to Apple's catalog service, and artwork is retrieved from the service.
 - Your color library is stored at `~/Library/Application Support/ChromaLens/Scans.json`; preferences and explicitly saved barcode history use macOS UserDefaults.
-- Camera snapshots can be disabled in Settings. Delete old scan records to remove their saved snapshots.
-- The camera pauses in the Library and Settings workspaces. JSON exports may contain private snapshots; share them intentionally.
+- Starting with v0.2.1, new color scans no longer retain camera images, and library exports omit any legacy photos. The Library never displays camera previews or screenshots.
+- Previously saved images remain on disk until you choose **Library → Export → Remove previous camera photos** and confirm. This preserves the saved colors and metadata. Earlier exports are not modified.
+- The camera pauses in Library and Settings.
 - Color values are approximate and depend on lighting, exposure, and white balance. CMYK is a mathematical estimate, not a calibrated print profile.
 - Automatic scanning responds to changes in sampled color rather than identifying physical objects. Similar colors may require manual scanning.
 - Album Finder is text-assisted music lookup, not unrestricted reverse-image recognition. Results should be checked against the cover.

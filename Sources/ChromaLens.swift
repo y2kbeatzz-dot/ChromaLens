@@ -111,7 +111,7 @@ struct MainView: View {
                 }.foregroundStyle(.secondary)
             }
             Divider()
-            Text("ChromaLens 0.2.0").font(.caption2).foregroundStyle(.secondary)
+            Text("ChromaLens 0.2.1").font(.caption2).foregroundStyle(.secondary)
             Text("by Ksyusha (Ксюша)").font(.caption2).foregroundStyle(.secondary)
         }
         .padding(.horizontal, 16).padding(.top, 48).padding(.bottom, 22)

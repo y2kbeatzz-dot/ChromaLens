@@ -34,3 +34,13 @@ expect(RGB.fromHSL(-120, 1, 0.5).hex == "#0000FF", "Hue wrap")
 expect(RGB(1, 1, 1).contrast(with: RGB(0, 0, 0)) == 21, "contrast ratio")
 expect(RGB(hex: "#202C53")!.descriptiveName == "Midnight blue", "approximate color name")
 print("Palette studio tests passed.")
+
+let legacyRecord = ScanRecord(rgb: RGB(0.2, 0.4, 0.6), name: "Ocean", notes: "Sample", collection: "Design", snapshot: Data([1, 2, 3]))
+let cleanRecord = legacyRecord.colorOnly
+expect(cleanRecord.snapshot == nil, "strip legacy image")
+expect(cleanRecord.id == legacyRecord.id && cleanRecord.date == legacyRecord.date && cleanRecord.rgb == legacyRecord.rgb && cleanRecord.name == "Ocean" && cleanRecord.notes == "Sample" && cleanRecord.collection == "Design", "preserve all color metadata")
+expect(legacyRecord.snapshot != nil, "color-only export doesn't silently remove existing photos")
+let encodedClean = try! JSONEncoder().encode([cleanRecord])
+expect(!String(decoding: encodedClean, as: UTF8.self).contains("\"snapshot\""), "encoded color-only export has no snapshot key")
+expect(ScanRecord(rgb: RGB(0.1, 0.1, 0.1), name: "New").snapshot == nil, "new scans contain no image")
+print("Color-only library privacy tests passed.")

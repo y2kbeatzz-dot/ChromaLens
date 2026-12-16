@@ -10,7 +10,7 @@ rm -rf "$APP" build/ChromaLens.iconset build/dmg-stage
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/ChromaLens.iconset build/dmg-stage
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
 # Test the production color conversion and hands-free scan tracker first.
-xcrun --sdk macosx swiftc -swift-version 5 Sources/ColorMath.swift Sources/StudioMath.swift Tests/main.swift -o build/color-tests
+xcrun --sdk macosx swiftc -swift-version 5 Sources/ColorMath.swift Sources/StudioMath.swift Sources/ScanRecord.swift Tests/main.swift -o build/color-tests
 ./build/color-tests
 # Compile both native slices without third-party dependencies.
 for ARCH in arm64 x86_64; do
@@ -32,7 +32,7 @@ codesign --verify --deep --strict "$APP"
 lipo -info "$APP/Contents/MacOS/ChromaLens"
 ditto "$APP" build/dmg-stage/ChromaLens.app
 ln -s /Applications build/dmg-stage/Applications
-DMG="$PWD/dist/ChromaLens-0.2.0-universal.dmg"
+DMG="$PWD/dist/ChromaLens-0.2.1-universal.dmg"
 rm -f "$DMG"
 hdiutil create -volname "ChromaLens" -srcfolder build/dmg-stage -format UDZO -ov "$DMG"
 hdiutil verify "$DMG"

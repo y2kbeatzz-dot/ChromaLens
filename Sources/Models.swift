@@ -9,20 +9,9 @@ extension RGB {
     var allCodes: String { codes.map { "\($0.0): \($0.1)" }.joined(separator: "\n") }
 }
 
-struct ScanRecord: Codable, Identifiable, Equatable {
-    var id = UUID()
-    var date = Date()
-    var rgb: RGB
-    var name: String
-    var notes = ""
-    var collection = ""
-    var snapshot: Data?
-}
-
 struct Preferences: Codable, Equatable {
     var autoScan = true
     var autoSave = true
-    var snapshots = true
     var sound = true
     var illumination = true
     var lightLevel = 1.0
@@ -60,6 +49,12 @@ final class ScanLibrary: ObservableObject {
 
     func delete(_ id: UUID) { _ = persist(records.filter { $0.id != id }) }
 
+    var hasLegacySnapshots: Bool { records.contains { $0.snapshot != nil } }
+
+    @discardableResult func removeLegacySnapshots() -> Bool {
+        persist(records.map { $0.colorOnly })
+    }
+
     private func persist(_ proposed: [ScanRecord]) -> Bool {
         guard error == nil || !FileManager.default.fileExists(atPath: storageURL.path) || !records.isEmpty else { return false }
         do {
@@ -83,7 +78,7 @@ final class ScanLibrary: ObservableObject {
             if asJSON {
                 let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
                 encoder.dateEncodingStrategy = .iso8601
-                try encoder.encode(records).write(to: url, options: .atomic)
+                try encoder.encode(records.map { $0.colorOnly }).write(to: url, options: .atomic)
             } else {
                 func field(_ text: String) -> String { "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
                 let header = "Name,Collection,HEX,RGB,HSL,CMYK,Date,Notes"
@@ -204,11 +199,7 @@ final class ScannerModel: ObservableObject {
                                     threshold: settings.threshold, hold: settings.hold)
         if phase != tracker.phase { phase = tracker.phase }
         if let result {
-            var snapshot: Data?
-            if settings.snapshots {
-                snapshot = NSBitmapImageRep(cgImage: newFrame.image).representation(using: .jpeg, properties: [.compressionFactor: 0.75])
-            }
-            let item = ScanRecord(rgb: result, name: result.hex, snapshot: snapshot)
+            let item = ScanRecord(rgb: result, name: result.hex)
             current = item
             notice = "Color captured"
             if settings.autoSave { saveCurrent() }

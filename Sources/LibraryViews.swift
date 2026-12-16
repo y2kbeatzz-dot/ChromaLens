@@ -8,6 +8,7 @@ struct LibraryPage: View {
     @State private var collection = "All collections"
     @State private var selection: UUID?
     @State private var deleteItem: ScanRecord?
+    @State private var confirmRemovePhotos = false
     private let background = Color(red: 0.09, green: 0.10, blue: 0.13)
     private let accent = Color(red: 0.48, green: 0.90, blue: 0.81)
 
@@ -37,7 +38,11 @@ struct LibraryPage: View {
                 Spacer()
                 Menu {
                     Button("Export CSV") { library.export(asJSON: false) }
-                    Button("Export JSON (with snapshots)") { library.export(asJSON: true) }
+                    Button("Export JSON (colors only)") { library.export(asJSON: true) }
+                    if library.hasLegacySnapshots {
+                        Divider()
+                        Button("Remove previous camera photos", role: .destructive) { confirmRemovePhotos = true }
+                    }
                     Divider()
                     Button("Show library folder") {
                         NSWorkspace.shared.open(library.storageURL.deletingLastPathComponent())
@@ -103,7 +108,11 @@ struct LibraryPage: View {
                     deleteItem = nil
                 }
                 Button("Cancel", role: .cancel) { deleteItem = nil }
-            } message: { Text("This removes the saved color and any snapshot from your local library.") }
+            } message: { Text("This removes the saved color and its notes from your local library.") }
+            .alert("Remove previous camera photos?", isPresented: $confirmRemovePhotos) {
+                Button("Remove photos", role: .destructive) { _ = library.removeLegacySnapshots() }
+                Button("Cancel", role: .cancel) {}
+            } message: { Text("This removes only images saved by older versions of ChromaLens. All saved colors, dates, names, notes, and collections are kept.") }
     }
 }
 
@@ -131,10 +140,7 @@ struct RecordDetail: View {
                     Spacer()
                     Button(role: .destructive, action: onDelete) { Image(systemName: "trash") }.buttonStyle(.plain).foregroundStyle(.secondary)
                 }
-                if let data = item.snapshot, let image = NSImage(data: data) {
-                    Image(nsImage: image).resizable().scaledToFit().frame(maxHeight: 155).frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: 11))
-                }
-                RoundedRectangle(cornerRadius: 11).fill(item.rgb.color).frame(height: 62)
+                RoundedRectangle(cornerRadius: 11).fill(item.rgb.color).frame(height: 112)
                     .overlay(Text(item.rgb.hex).font(.system(size: 20, weight: .semibold, design: .monospaced)).foregroundStyle(item.rgb.foreground))
                 Text(item.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
                 ForEach(item.rgb.codes.indices, id: \.self) { index in
@@ -199,11 +205,10 @@ struct SettingsPage: View {
                 }
                 section("Scan Library & privacy", systemImage: "lock.shield") {
                     Toggle("Automatically save completed scans", isOn: $scanner.settings.autoSave)
-                    Toggle("Include camera snapshots in saved scans", isOn: $scanner.settings.snapshots)
-                    Text("Camera frames, color sampling, OCR and barcode decoding stay local. The camera pauses in Library and Settings. Album lookup sends only the editable search text and fetches catalog artwork when requested. Disabling snapshots does not remove saved images.").font(.caption).foregroundStyle(.secondary)
+                    Text("The Scan Library stores only color values, dates, names, collections and notes for new scans. The camera is paused while Library or Settings is open; no camera images are displayed or included in exports. Older photos can be removed from the Library export menu. Album lookup sends only the editable search text when requested.").font(.caption).foregroundStyle(.secondary)
                 }
                 section("About ChromaLens", systemImage: "info.circle") {
-                    Text("Version 0.2.0 · Created by Ksyusha (Ксюша)").font(.callout.weight(.medium))
+                    Text("Version 0.2.1 · Created by Ksyusha (Ксюша)").font(.callout.weight(.medium))
                     Text("Camera measurements are approximate sRGB values. CMYK is a simple conversion, not a calibrated print profile. Screen illumination is app-controlled, not system brightness.").font(.caption).foregroundStyle(.secondary)
                     Link("GitHub repository", destination: URL(string: "https://github.com/y2kbeatzz-dot/ChromaLens")!).foregroundStyle(.mint)
                 }
