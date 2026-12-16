@@ -162,7 +162,7 @@ final class ScannerModel: ObservableObject {
             return
         }
         engine.setTarget(target, fraction: settings.sampleFraction)
-        engine.start(deviceID: cameraID, highResolution: !colorScanning)
+        engine.start(deviceID: cameraID, highResolution: !self.colorScanning)
     }
 
     func stopCamera() {
