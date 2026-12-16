@@ -205,10 +205,10 @@ struct SettingsPage: View {
                 }
                 section("Scan Library & privacy", systemImage: "lock.shield") {
                     Toggle("Automatically save completed scans", isOn: $scanner.settings.autoSave)
-                    Text("The Scan Library stores only color values, dates, names, collections and notes for new scans. The camera is paused while Library or Settings is open; no camera images are displayed or included in exports. Older photos can be removed from the Library export menu. Album lookup sends only the editable search text when requested.").font(.caption).foregroundStyle(.secondary)
+                    Text("The Scan Library stores only color values, dates, names, collections and notes for new scans. The camera is paused while Library or Settings is open; no camera images are displayed or included in exports. Older photos can be removed from the Library export menu. Media lookup sends only the submitted title or barcode when requested. Spotify links open a search. Listening uses the macOS Music Recognition handoff, not in-app microphone recording.").font(.caption).foregroundStyle(.secondary)
                 }
                 section("About ChromaLens", systemImage: "info.circle") {
-                    Text("Version 0.2.1 · Created by Ksyusha (Ксюша)").font(.callout.weight(.medium))
+                    Text("Version 0.3.0 · Created by Ksyusha (Ксюша)").font(.callout.weight(.medium))
                     Text("Camera measurements are approximate sRGB values. CMYK is a simple conversion, not a calibrated print profile. Screen illumination is app-controlled, not system brightness.").font(.caption).foregroundStyle(.secondary)
                     Link("GitHub repository", destination: URL(string: "https://github.com/y2kbeatzz-dot/ChromaLens")!).foregroundStyle(.mint)
                 }

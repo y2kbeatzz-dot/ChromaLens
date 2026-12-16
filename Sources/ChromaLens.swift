@@ -30,7 +30,7 @@ struct ChromaLensApp: App {
 }
 
 enum Page: String, CaseIterable {
-    case scanner = "Color Scanner", studio = "Palette Studio", codes = "QR & Barcodes", albums = "Album Finder", library = "Scan Library", settings = "Settings"
+    case scanner = "Color Scanner", studio = "Palette Studio", codes = "QR & Barcodes", albums = "Music & Media", library = "Scan Library", settings = "Settings"
     var icon: String {
         switch self {
         case .scanner: return "viewfinder"
@@ -111,7 +111,7 @@ struct MainView: View {
                 }.foregroundStyle(.secondary)
             }
             Divider()
-            Text("ChromaLens 0.2.1").font(.caption2).foregroundStyle(.secondary)
+            Text("ChromaLens 0.3.0").font(.caption2).foregroundStyle(.secondary)
             Text("by Ksyusha (Ксюша)").font(.caption2).foregroundStyle(.secondary)
         }
         .padding(.horizontal, 16).padding(.top, 48).padding(.bottom, 22)

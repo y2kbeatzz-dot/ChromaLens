@@ -10,7 +10,7 @@ Created by **Ksyusha (Ксюша)**.
 
 ## Download ChromaLens
 
-**Upcoming v0.2.1 privacy update:** color-only Scan Library with no camera screenshots. Check [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) for the new DMG once its automated build succeeds.
+**Upcoming v0.3.0 music and media update:** better album-cover and barcode recognition, Apple catalog search, Spotify links, track lists and saved media, plus the v0.2.1 color-only library privacy improvements. Check [Releases](https://github.com/y2kbeatzz-dot/ChromaLens/releases) for new DMGs once automated builds succeed.
 
 **[⬇ Download ChromaLens v0.2.0 — Universal macOS DMG](https://github.com/y2kbeatzz-dot/ChromaLens/releases/download/v0.2.0/ChromaLens-0.2.0-universal.dmg)**
 
@@ -25,7 +25,7 @@ The v0.2.0 preview has successfully completed its automated build and release. T
 - macOS 13 (Ventura) or later
 - Apple Silicon or Intel Mac
 - Built-in or compatible external webcam for live scanning (optional for image-based tools)
-- Internet access for album catalog searches only
+- Internet access for media catalog searches, artwork and opening music-service links
 
 ## Installation
 
@@ -56,7 +56,7 @@ If camera access was denied, open **System Settings → Privacy & Security → C
 | **Color Inspector** | Display and copy HEX, RGB, HSL and estimated CMYK codes. |
 | **Palette Studio** | Extract up to five dominant colors from a live camera frame or imported image, pick a screen color, generate color harmonies, adjust hue/saturation/lightness, compare saved colors, approximate names and calculate text contrast. |
 | **QR & Barcodes** | Decode supported camera and imported-image codes; preview, copy, explicitly open links or save results locally. |
-| **Album Finder** | Recognize visible album-cover text locally, search Apple's music catalog using editable artist/title text and display matching album artwork and links. |
+| **Music & Media** | Read visible album-cover text or UPC/EAN barcodes locally; browse albums, tracks, artists, podcasts, movies and audiobooks from Apple's catalog. Compare candidate artwork locally, show track lists, save titles and open Spotify searches. System Music Recognition handoff for songs playing nearby. |
 | **Scan Library** | Search color swatches and metadata, rename, add notes, organize collections and export color-only CSV/JSON. In v0.2.1 the library never displays camera screenshots. |
 | **Settings** | Configure automatic scanning, sound, illumination, sample area, hold duration, sensitivity, and white reference. |
 
@@ -80,21 +80,26 @@ Use **Camera palette** or **Import image** to generate a palette, then select a 
 
 Point your camera at a supported code or import an image. The decoded text appears in the results panel. Copy it, explicitly open a web link if you trust its destination, or save it to your local history. Links never open automatically.
 
-### Album Finder
+### Music & Media
 
-Hold an album cover up to the camera and select **Read cover**, or import an image. Review recognized artist/title text and select **Search music catalog** to see potential matches. Covers without readable text may require a manual query.
+1. Center an album cover in the camera preview and choose **Read cover**, enable **Automatically read**, or import a cover image. Hold it steady so the text or UPC/EAN is readable.
+2. Choose an OCR text suggestion or edit the artist/title, then select **Search Apple catalog**. Alternatively, select **Look up barcode** to use a detected or entered UPC/EAN. [Apple documents UPC lookup](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/LookupExamples.html).
+3. If **Compare cover artwork** is enabled and a cover was captured, up to 12 fetched catalog candidates are compared locally with the cover. This ranks search candidates and is not a reverse-image search through every album in existence. Confirm the artwork yourself.
+4. Choose Albums, Songs, Artists, Podcasts, Movies or Audiobooks for text searches. Album matches can show track lists; bookmark media to save titles and catalog metadata locally. Saved media does not include camera frames.
+5. **Open in Store** opens the returned Apple catalog entry; **Find on Spotify** opens a Spotify search for the title and artist. Spotify searches do not verify the exact Spotify catalog item and require no account integration in ChromaLens.
+6. For music playing nearby on your Mac, use the [macOS Music Recognition guide](https://support.apple.com/guide/shazam/identify-a-song-on-mac-devfa00a0eb5/web), then copy the identified title/artist and choose **Paste song & search**. Native in-app ShazamKit audio identification requires enabling the service for a registered Apple App ID and is not enabled in this preview.
 
 ## Privacy and accuracy
 
 - Color analysis, barcode decoding, and album text recognition happen on your Mac.
-- Camera frames are not uploaded. Only the text you submit for album lookup is sent to Apple's catalog service, and artwork is retrieved from the service.
+- Camera frames are not uploaded. Only the submitted search text or barcode is sent to Apple's catalog service. Returned artwork is fetched and locally compared if enabled. Spotify search opens externally after you choose it. Saved media metadata stays local.
 - Your color library is stored at `~/Library/Application Support/ChromaLens/Scans.json`; preferences and explicitly saved barcode history use macOS UserDefaults.
 - Starting with v0.2.1, new color scans no longer retain camera images, and library exports omit any legacy photos. The Library never displays camera previews or screenshots.
 - Previously saved images remain on disk until you choose **Library → Export → Remove previous camera photos** and confirm. This preserves the saved colors and metadata. Earlier exports are not modified.
 - The camera pauses in Library and Settings.
 - Color values are approximate and depend on lighting, exposure, and white balance. CMYK is a mathematical estimate, not a calibrated print profile.
 - Automatic scanning responds to changes in sampled color rather than identifying physical objects. Similar colors may require manual scanning.
-- Album Finder is text-assisted music lookup, not unrestricted reverse-image recognition. Results should be checked against the cover.
+- Music & Media combines text/barcode lookup and local artwork ranking of catalog candidates. It is not unrestricted reverse-image recognition and does not directly record or identify audio in the public preview.
 
 ## Build from source (optional)
 
