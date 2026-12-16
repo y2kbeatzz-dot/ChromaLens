@@ -1,0 +1,28 @@
+import Foundation
+func expect(_ condition: @autoclosure () -> Bool, _ description: String) {
+    if !condition() { fatalError("Failed: " + description) }
+}
+expect(RGB(1, 0, 0).hex == "#FF0000", "hex red")
+expect(RGB(0.5, 0, 1).rgb == "rgb(128, 0, 255)", "RGB rounding")
+expect(RGB(0, 1, 0).hsl == "hsl(120°, 100%, 50%)", "HSL green")
+expect(RGB(0, 0, 0).cmyk == "0%, 0%, 0%, 100%", "CMYK black")
+expect(RGB(1, 1, 1).cmyk == "0%, 0%, 0%, 0%", "CMYK white")
+expect(RGB(0, 0, 0).contrastWithWhite == 21, "black-white contrast")
+var tracker = ScanTracker()
+let background = RGB(0.5, 0.5, 0.5), red = RGB(0.8, 0.1, 0.1)
+func tick(_ color: RGB, _ time: Double, auto: Bool = true) -> RGB? {
+    tracker.ingest(color, at: time, automatic: auto, threshold: 0.10, hold: 0.7)
+}
+expect(tick(background, 0) == nil, "warming")
+expect(tick(background, 1.2) == nil && tracker.phase == .ready, "armed")
+expect(tick(red, 2) == nil, "candidate")
+expect(tick(red, 2.8) != nil, "stable capture")
+expect(tick(red, 3.8) == nil, "no duplicate")
+expect(tick(background, 4) == nil, "background rearm")
+expect(tick(red, 5) == nil, "new object")
+expect(tick(red, 5.8) != nil, "repeat after removal")
+tracker.reset()
+tracker.requestScan()
+expect(tick(red, 6, auto: false) == nil, "manual starts")
+expect(tick(red, 6.8, auto: false) != nil, "manual locks")
+print("Color conversions and scan tracker tests passed.")

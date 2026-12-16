@@ -1,0 +1,46 @@
+name: Build macOS
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify universal DMG
+        run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChromaLens-macOS-universal
+          path: dist/ChromaLens-0.1.0-universal.dmg
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ChromaLens-macOS-universal
+          path: dist
+      - name: Publish initial prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v0.1.0 --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "v0.1.0 already published; this build stays in Actions artifacts."
+          else
+            gh release create v0.1.0 dist/ChromaLens-0.1.0-universal.dmg \
+              --repo "$GH_REPO" --target "$GITHUB_SHA" --title "ChromaLens 0.1.0" --prerelease \
+              --notes "First preview release for macOS 13+. Universal Apple Silicon and Intel DMG. Ad-hoc signed, not notarized. Camera accuracy and real-device behavior are awaiting hardware testing."
+          fi
